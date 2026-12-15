@@ -105,16 +105,145 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 #cerrar{position:absolute;top:14px;right:16px;background:none;border:0;font-size:30px;cursor:pointer}
 #velo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:none}
 #velo.on{display:block}
+/* ===================================
+   AL SILENCIO - VERSION MOBILE
+   =================================== */
+
 @media(max-width:900px){
- header .wrap{height:96px}
- .logo img{height:78px}
- section{padding:60px 0}
- .hero .wrap,.historia .wrap,.dos,.ops{grid-template-columns:1fr;gap:36px}
- .arco{max-width:340px}
- .exp,.prods,.gal{grid-template-columns:repeat(2,1fr)}
- #menuBtn{display:block}
- nav{position:absolute;top:100%;left:0;right:0;background:#f4efe2;flex-direction:column;padding:20px;gap:16px;display:none;border-bottom:3px solid var(--ambar)}
- nav.on{display:flex}
+
+    /* CABECERA */
+
+    header .wrap{
+        height:96px;
+    }
+
+    .logo img{
+        height:78px;
+    }
+
+    section{
+        padding:60px 0;
+    }
+
+    /* DISTRIBUCION MOBILE */
+
+    .hero .wrap,
+    .historia .wrap,
+    .dos,
+    .ops{
+        grid-template-columns:1fr;
+        gap:36px;
+    }
+
+    /* IMAGEN PRINCIPAL CENTRADA */
+
+    .hero .arco{
+        width:100%;
+        max-width:340px;
+        margin:0 auto;
+        justify-self:center;
+    }
+
+    .hero .arco img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        object-position:center;
+    }
+
+    /* COLUMNAS */
+
+    .exp,
+    .prods,
+    .gal{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    /* CATALOGO DE PRODUCTOS */
+
+    .prods{
+        gap:30px 18px;
+        align-items:stretch;
+    }
+
+    .prod{
+        display:flex;
+        flex-direction:column;
+        min-width:0;
+    }
+
+    .prod h3{
+        min-height:42px;
+    }
+
+    .prod p{
+        flex:1;
+        margin-bottom:15px;
+    }
+
+    /* PRECIOS Y BOTONES CENTRADOS */
+
+    .prod .pie{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:10px;
+        margin-top:auto;
+        width:100%;
+    }
+
+    .prod .pie b{
+        font-size:23px;
+        text-align:center;
+    }
+
+    /* BOTONES AGREGAR */
+
+    .prod .pie button{
+        width:100%;
+        min-height:44px;
+        padding:10px 8px;
+        background:var(--verde);
+        color:var(--hueso);
+        border:2px solid var(--verde);
+        border-radius:var(--rad);
+        font-size:15px;
+        font-weight:700;
+        text-align:center;
+        cursor:pointer;
+        appearance:none;
+        -webkit-appearance:none;
+    }
+
+    .prod .pie button:hover,
+    .prod .pie button:active{
+        background:var(--verde2);
+        color:var(--hueso);
+    }
+
+    /* MENU MOBILE */
+
+    #menuBtn{
+        display:block;
+    }
+
+    nav{
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        background:#f4efe2;
+        flex-direction:column;
+        padding:20px;
+        gap:16px;
+        display:none;
+        border-bottom:3px solid var(--ambar);
+    }
+
+    nav.on{
+        display:flex;
+    }
 }
 @media(max-width:520px){.exp{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
